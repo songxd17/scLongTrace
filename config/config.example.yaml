@@ -1,0 +1,120 @@
+# Public scLongTrace configuration template.
+# Copy this file to config/config.yaml and replace placeholder paths locally.
+
+User:
+  sample_id: SAMPLE_001
+  output_dir: results
+
+Project:
+  sample_summary: data/sample_summary.tsv
+  summary_counts: ""
+  cell_type_annotation: data/cell_type_annotation.tsv
+  isoform_expression: data/novel_isoform_expression.tsv.gz
+  isoform_expression_by_sample_dir: ""
+
+Reference:
+  genome_fasta: /path/to/reference/genome.fa
+  gene_gtf: /path/to/reference/genes.gtf
+
+Filtering:
+  max_blood_alt_count: 0
+  max_blood_vaf: 0.01
+  max_population_af: 0.001
+  min_sc_depth: 5
+  min_sc_alt_count: 2
+  min_sc_vaf: 0.05
+  allow_multiallelic: false
+  min_total_depth: 10
+  min_total_alt_count: 3
+  min_support_cells: 2
+  min_support_cell_alt_count: 2
+  min_support_cell_vaf: 0.20
+  max_final_blood_vaf: 0.005
+  max_dense_cluster_neighbors: 3
+  dense_cluster_window_bp: 20
+
+Optional:
+  population_variants: ""
+  panel_of_normals: ""
+  blacklist_bed: ""
+  low_complexity_bed: ""
+  homopolymer_bed: ""
+  segmental_duplication_bed: ""
+  rna_editing_bed: ""
+
+Tracing:
+  min_cell_depth_for_wildtype: 3
+  min_cell_alt_count_for_mutated: 1
+  min_cell_vaf_for_mutated: 0.20
+  missing_value: NA
+
+CloneCalling:
+  top_variant_markers: 200
+  min_clone_cells: 20
+
+CloneMethod:
+  # exact, bnpc, or sbmclone
+  method: sbmclone
+
+BnpC:
+  enabled: false
+  # Prefer a wrapper on PATH; do not embed a personal installation path.
+  command: run_BnpC.py
+  cell_scope: annotated
+  min_cells_per_mut: 5
+  min_pos_cov: 3
+  max_variants: 300
+  min_total_alt_count: 5
+  min_cells_alt_ge2: 1
+  min_covered_cells: 20
+  min_covered_mutated_cells: 2
+  max_covered_mutation_rate: 0.7
+  missing_value: 3
+  min_clone_cells: 20
+  threads: 8
+  mcmc_steps: 1000
+  estimator: posterior
+  cup: 0
+  eup: 0
+  FP: -1
+  FN: -1
+  pp: "[1,1]"
+  dpa: "[0.001,5.0]"
+
+SBMClone:
+  # Install SBMClone separately and expose its entry script on PATH, or replace
+  # this with a site-local command in config/config.yaml.
+  command: python sbmclone.py
+  threads: 4
+  min_mutations_per_cell: 1
+  min_cells_per_variant: 2
+  min_clone_cells: 20
+  minblocks: 4
+  maxblocks: 1000
+  hierarchical: false
+  seed: 0
+
+InformativeVariants:
+  max_variants: 300
+  min_total_alt_count: 3
+  min_cells_alt_ge2: 1
+  min_covered_cells: 20
+  min_covered_mutated_cells: 2
+  max_covered_mutation_rate: 0.70
+  # Cancer/PAAD statistics affect ranking, not hard filtering.
+  cancer_priority_weight: 1.5
+  cancer_priority_hard_filter: false
+
+CellType:
+  cancer_enriched_fraction: 0.70
+  min_clone_cells: 20
+
+Isoform:
+  min_isoform_signal: 0.1
+  min_positive_cells: 5
+  novel_only: true
+  fdr_cutoff: 0.05
+  focus_transcript: ""
+
+Report:
+  title: scLongTrace cohort report

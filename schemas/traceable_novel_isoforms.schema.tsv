@@ -1,0 +1,15 @@
+column	description
+sample_id	MAS sample identifier
+transcript_id	Novel isoform/transcript identifier
+gene_id	Gene identifier or symbol
+top_clone	Variant-defined clone enriched for this isoform
+n_isoform_pos_cells	Number of cells expressing the isoform
+n_clone_cells	Number of cells in the clone
+n_isoform_pos_in_clone	Number of isoform-positive cells in the clone
+clone_cancer_fraction	Fraction of cancer cells in the clone
+clone_status	Cancer enrichment status of the clone
+enrichment_OR	Odds ratio for isoform enrichment in the clone
+p_value	One-sided Fisher exact test p-value
+FDR	Benjamini-Hochberg adjusted p-value
+evidence_level	clone or clone+cell
+top_marker_variants	Representative variant markers for the enriched clone

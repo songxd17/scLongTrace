@@ -1,0 +1,10 @@
+column	description
+variant_id	Unique variant ID matching high_confidence_somatic.tsv
+cell_id	Cell barcode or cell identifier
+dp	Total depth for this cell and variant
+alt	ALT-supporting read count for this cell and variant
+ref	REF-supporting read count, optional but recommended
+mapq	Mean or median mapping quality, optional
+bq	Mean or median base quality, optional
+read_position_bias	Read position bias metric, optional
+strand_bias	Strand bias metric, optional

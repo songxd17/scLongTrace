@@ -1,0 +1,81 @@
+# Python, R, Snakemake, and editor state
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.ruff_cache/
+.Rhistory
+.RData
+.Rproj.user/
+.snakemake/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environments and local secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+*.key
+*.pem
+
+# Runtime output
+logs/
+benchmarks/
+results/*
+!results/README.md
+figures/*
+!figures/README.md
+
+# Research data and large bioinformatics artifacts
+data/*
+!data/README.md
+*.bam
+*.bai
+*.cram
+*.crai
+*.bcf
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.gvcf.gz
+*.fa
+*.fasta
+*.fai
+*.gtf
+*.gff
+*.gff3
+*.h5
+*.h5ad
+*.qs
+*.rds
+*.mtx
+*.mtx.gz
+*.xlsx
+*.xls
+*.zip
+*.tar
+*.tar.gz
+
+# Site-specific configurations and sample inventories.
+config/*
+!config/config.example.yaml
+!config/README.md
+
+# Private operational notes and one-off local diagnostics
+CODEX_HANDOFF_README.md
+.agents/
+tmp_*
+*.log
+*.out
+*.err
+
+# Dataset-specific barcode repair/audit helpers retained locally
+workflow/scripts/check_kras_*
+workflow/scripts/fix_kras_*
+workflow/scripts/inspect_mas_cellname_formats.R
+workflow/scripts/compare_cellname_overlap_by_lib.R

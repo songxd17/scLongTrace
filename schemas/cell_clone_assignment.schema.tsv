@@ -1,0 +1,6 @@
+column	description
+sample_id	MAS sample identifier
+cell_id	Cell barcode
+clone_id	Variant-defined clone identifier
+n_mutated_top_markers	Number of mutated top markers in the clone signature
+mutated_variants	Semicolon-separated mutated variant IDs

@@ -1,0 +1,10 @@
+diff --git a/sbmclone.py b/sbmclone.py
+index 9c25a1e..5c36e6a 100644
+--- a/sbmclone.py
++++ b/sbmclone.py
+@@ -1,4 +1,4 @@
+-from graph_tool.inference import minimize as gt_min
++import graph_tool.all as gt_min
+ import os
+ import sys
+ import argparse

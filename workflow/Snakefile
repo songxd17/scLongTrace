@@ -1,0 +1,20 @@
+include: "rules/common.smk"
+include: "rules/variant2cell.smk"
+include: "rules/germline_background_filtering.smk"
+include: "rules/high_confidence_calling.smk"
+include: "rules/clone_calling.smk"
+include: "rules/bnpc_clone_calling.smk"
+include: "rules/sbmclone_calling.smk"
+include: "rules/cell_annotation.smk"
+include: "rules/isoform_mapping.smk"
+include: "rules/isoform_clone_enrichment.smk"
+include: "rules/report.smk"
+
+rule all:
+    input:
+        cohort_traceable_isoforms,
+        cohort_report,
+        bnpc_cell_clone_assignments,
+        bnpc_variant_defined_clones,
+        sbmclone_cell_clone_assignments,
+        sbmclone_variant_defined_clones
