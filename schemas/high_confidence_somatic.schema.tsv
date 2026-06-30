@@ -1,0 +1,16 @@
+column	description
+variant_id	Unique variant ID in CHROM:POS:REF>ALT format
+CHROM	Chromosome
+POS	1-based genomic position
+REF	Reference allele
+ALT	Alternative allele
+total_depth	Total single-cell depth across cells
+total_alt_count	Total ALT count across cells
+VAF	Total ALT / total depth
+support_cell_count	Number of cells passing per-cell mutation-support thresholds
+blood_depth	Depth in paired blood WGS
+blood_alt_count	ALT-supporting reads in paired blood WGS
+blood_vaf	ALT allele fraction in paired blood WGS
+background_filter	Background filter inherited from candidate layer
+final_filter	Final somatic filter tags
+somatic_status	PASS or filtered

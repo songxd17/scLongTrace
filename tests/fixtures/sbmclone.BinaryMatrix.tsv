@@ -1,0 +1,5 @@
+variant_id	cell_A	cell_B	cell_C	cell_D
+chr1:10:A>G	1	1	0	3
+chr1:20:C>T	1	1	0	0
+chr2:30:G>A	0	0	1	1
+chr2:40:T>C	0	0	1	1

@@ -1,0 +1,10 @@
+column	description
+sample_id	MAS sample identifier
+cell_id	Cell barcode
+transcript_id	Novel isoform/transcript identifier
+gene_id	Gene identifier or symbol
+expr_value	Isoform expression signal in this cell; not assumed to be raw read count
+clone_id	Variant-defined clone assignment
+cell_type	Cell type annotation
+is_cancer_cell	yes/no/unknown cancer-cell label
+is_novel	Whether transcript is novel

@@ -1,0 +1,9 @@
+column	description
+sample_id	MAS sample identifier
+clone_id	Variant-defined clone identifier
+n_cells	Number of cells assigned to this clone
+n_cancer_cells	Number of cancer cells after cell type annotation
+cancer_fraction	n_cancer_cells / n_cells
+top_cell_type	Most common cell type in this clone
+top_marker_variants	Semicolon-separated representative clone marker variants
+clone_status	cancer_enriched, non_cancer_or_mixed, or small

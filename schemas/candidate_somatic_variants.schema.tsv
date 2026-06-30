@@ -1,0 +1,16 @@
+column	description
+variant_id	Unique variant ID in CHROM:POS:REF>ALT format
+CHROM	Chromosome
+POS	1-based genomic position
+REF	Reference allele
+ALT	Alternative allele
+sc_depth	Total depth in single-cell aggregate or variant caller output
+sc_alt_count	ALT-supporting read count in single-cell aggregate or variant caller output
+sc_vaf	Single-cell aggregate VAF
+blood_depth	Depth in paired blood WGS at this locus, if available
+blood_alt_count	ALT-supporting read count in paired blood WGS, if available
+blood_vaf	ALT allele fraction in paired blood WGS, if available
+population_af	Population allele frequency, if available
+region_flags	Semicolon-separated high-risk region tags
+background_filter	Semicolon-separated background filter tags
+candidate_status	PASS or filtered

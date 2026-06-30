@@ -1,0 +1,9 @@
+column	description
+sample_id	MAS sample identifier
+cell_id	Cell barcode
+variant_id	Variant identifier in CHROM:POS:REF>ALT format
+dp	Total depth from cellSNP DP matrix
+alt	ALT count from cellSNP AD matrix
+oth	Other allele count from cellSNP OTH matrix
+vaf	ALT / DP
+binary	1 mutated, 0 covered wildtype, NA insufficient coverage
