@@ -37,6 +37,7 @@ highconf_dir = f"{output_dir}/01c_high_confidence_variants"
 clone_dir = f"{output_dir}/02_variant_clones"
 bnpc_dir = f"{output_dir}/02b_bnpc_clones"
 sbmclone_dir = f"{output_dir}/02c_sbmclone_clones"
+sciterna_dir = f"{output_dir}/02d_sciterna_lineage"
 annotation_dir = f"{output_dir}/03_cell_annotation"
 isoform_dir = f"{output_dir}/04_isoform_mapping"
 enrichment_dir = f"{output_dir}/05_isoform_clone_enrichment"
@@ -50,6 +51,13 @@ if clone_method not in {"exact", "bnpc", "sbmclone"}:
     raise ValueError(f"Unsupported CloneMethod.method: {clone_method}")
 run_bnpc = clone_method == "bnpc"
 run_sbmclone = clone_method == "sbmclone"
+
+lineage_config = config.get("LineageTracing", {})
+lineage_enabled = bool(lineage_config.get("enabled", False))
+lineage_method = str(lineage_config.get("method", "sciterna")).lower()
+if lineage_enabled and lineage_method != "sciterna":
+    raise ValueError(f"Unsupported LineageTracing.method: {lineage_method}")
+run_sciterna_lineage = lineage_enabled and lineage_method == "sciterna"
 
 
 def active_cell_clone_assignment(sample_id):
@@ -76,6 +84,22 @@ bnpc_cell_clone_assignments = expand(f"{bnpc_dir}/assignments/{{sample}}.BnpCCel
 bnpc_variant_defined_clones = expand(f"{bnpc_dir}/assignments/{{sample}}.BnpCVariantDefinedClones.tsv", sample=SAMPLES) if run_bnpc else []
 sbmclone_cell_clone_assignments = expand(f"{sbmclone_dir}/assignments/{{sample}}.SBMCellCloneAssignment.tsv", sample=SAMPLES) if run_sbmclone else []
 sbmclone_variant_defined_clones = expand(f"{sbmclone_dir}/assignments/{{sample}}.SBMVariantDefinedClones.tsv", sample=SAMPLES) if run_sbmclone else []
+sciterna_lineage_edges = expand(
+    f"{sciterna_dir}/standardized/{{sample}}.CellLineageEdges.tsv",
+    sample=SAMPLES,
+) if run_sciterna_lineage else []
+sciterna_lineage_trees = expand(
+    f"{sciterna_dir}/standardized/{{sample}}.CellLineageTree.nwk",
+    sample=SAMPLES,
+) if run_sciterna_lineage else []
+sciterna_mutation_placements = expand(
+    f"{sciterna_dir}/standardized/{{sample}}.MutationPlacements.tsv",
+    sample=SAMPLES,
+) if run_sciterna_lineage else []
+sciterna_summaries = expand(
+    f"{sciterna_dir}/standardized/{{sample}}.SCITERNASummary.tsv",
+    sample=SAMPLES,
+) if run_sciterna_lineage else []
 cell_clone_annotations = expand(f"{annotation_dir}/{{sample}}.CellCloneAnnotation.tsv", sample=SAMPLES)
 isoform_positive_cells = expand(f"{isoform_dir}/{{sample}}.IsoformPositiveCells.tsv", sample=SAMPLES)
 traceable_isoforms = expand(f"{enrichment_dir}/{{sample}}.TraceableNovelIsoforms.tsv", sample=SAMPLES)

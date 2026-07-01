@@ -15,6 +15,18 @@
 
 5. Run the workflow by removing `--dry-run` and increasing `--cores`.
 
+To enable SCITE-RNA lineage inference, clone SCITE-RNA separately and set:
+
+```yaml
+LineageTracing:
+  enabled: true
+  method: sciterna
+
+SCITERNA:
+  repository: /path/to/SCITE-RNA
+  command: /path/to/sciterna-env/bin/python workflow/scripts/run_sciterna.py
+```
+
 For cluster execution, use a Snakemake executor profile or adapt the wrappers
 under `workflow/hpc/`. Executable paths can be overridden with
 `SC_LONGTRACE_PYTHON`, `SC_LONGTRACE_SNAKEMAKE`, and `SC_LONGTRACE_RSCRIPT`.

@@ -7,10 +7,15 @@ User:
 
 Project:
   sample_summary: data/sample_summary.tsv
-  summary_counts: ""
+  summary_counts: data/sample_summary_counts.tsv
   cell_type_annotation: data/cell_type_annotation.tsv
   isoform_expression: data/novel_isoform_expression.tsv.gz
   isoform_expression_by_sample_dir: ""
+
+Input:
+  # Used by the single-sample matrix workflow. Cohort execution resolves
+  # cellSNP matrices from the sample summary instead.
+  per_cell_counts_tsv: data/per_cell_counts.tsv
 
 Reference:
   genome_fasta: /path/to/reference/genome.fa
@@ -93,6 +98,30 @@ SBMClone:
   maxblocks: 1000
   hierarchical: false
   seed: 0
+
+LineageTracing:
+  # SCITE-RNA reconstructs a cell lineage and mutation tree. It complements
+  # clone calling and does not replace BnpC/SBMClone clone assignments.
+  enabled: false
+  method: sciterna
+
+SCITERNA:
+  # Clone https://github.com/cbg-ethz/SCITE-RNA separately. scLongTrace invokes
+  # its Python API without vendoring the GPL-3.0 source.
+  repository: /path/to/SCITE-RNA
+  command: /path/to/sciterna-env/bin/python workflow/scripts/run_sciterna.py
+  max_cells: 500
+  min_observed_variants_per_cell: 3
+  n_keep: 300
+  filter_method: threshold
+  posterior_cutoff: 0.05
+  n_rounds: 2
+  tree_space: c,m
+  flipped_mutation_direction: true
+  reshuffle_nodes: false
+  ref_to_alt: false
+  threads: 1
+  mem_mb: 16000
 
 InformativeVariants:
   max_variants: 300

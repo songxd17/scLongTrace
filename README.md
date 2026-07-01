@@ -33,6 +33,8 @@ ALT / DP / VAF / binary genotype matrices
                 v
 clone calling: exact signature, BnpC, or SBMClone
                 |
+                +--> optional SCITE-RNA cell/mutation lineage
+                |
                 +--------------------+
                 v                    v
 cell-type composition       novel-isoform enrichment
@@ -87,7 +89,8 @@ pip install -r requirements.txt
 ```
 
 BnpC and SBMClone are optional external clone callers and must be installed
-separately. Put their launcher on `PATH` or set the command in the local config.
+separately. SCITE-RNA is an optional external lineage inference dependency.
+Put their launchers on `PATH` or set their locations in the local config.
 
 ## Configuration
 
@@ -138,6 +141,7 @@ The configured output directory contains:
 - `AltMatrix.tsv`, `DpMatrix.tsv`, `VAFMatrix.tsv`, and `BinaryMatrix.tsv`
 - informative variant rankings
 - cell-to-clone assignments and clone marker variants
+- optional SCITE-RNA cell-lineage edges, Newick tree, and mutation placements
 - clone cell-type and cancer-cell composition
 - isoform-positive cells and clone-isoform enrichment tests
 - cohort reports and result figures
@@ -198,6 +202,12 @@ comparisons are performed after clone calling using harmonized annotations.
 
 De novo transcript IDs are annotation-run specific. Cross-batch matching should
 use genomic structure such as strand-aware exon chains, not ID equality alone.
+
+**Does SCITE-RNA replace clone calling?**
+
+No. SCITE-RNA infers a cell lineage and mutation placements. scLongTrace keeps
+discrete clone inference and lineage inference as complementary branches. See
+[`docs/sciterna_integration.md`](docs/sciterna_integration.md).
 
 ## License
 

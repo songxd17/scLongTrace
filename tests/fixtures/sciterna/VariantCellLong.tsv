@@ -1,0 +1,7 @@
+sample_id	cell_id	variant_id	dp	alt	oth	vaf	binary
+sample_A	cell_A	chr1:10:A>G	10	4	0	0.4	1
+sample_A	cell_A	chr2:20:C>T	8	0	0	0	0
+sample_A	cell_B	chr1:10:A>G	12	3	1	0.25	1
+sample_A	cell_B	chr2:20:C>T	9	2	0	0.222	1
+sample_A	cell_C	chr1:10:A>G	7	0	0	0	0
+sample_A	cell_C	chr2:20:C>T	11	5	0	0.455	1
