@@ -58,7 +58,7 @@ CloneCalling:
   min_clone_cells: 20
 
 CloneMethod:
-  # exact, bnpc, or sbmclone
+  # exact, bnpc, sbmclone, scgclust, caisc, or phylex
   method: sbmclone
 
 BnpC:
@@ -98,6 +98,45 @@ SBMClone:
   maxblocks: 1000
   hierarchical: false
   seed: 0
+
+SCGclust:
+  # Requires CNV_profile_tsv in the sample summary. The first column must be
+  # cell_id and the remaining columns numeric CNV features.
+  enabled: false
+  repository: /path/to/cellClustering_GNN
+  command: /path/to/scgclust-env/bin/python workflow/scripts/run_scgclust.py
+  n_clusters: 8
+  n_epochs: 1000
+  architecture: 99,99,16
+  learning_rates: "0.001"
+  dropout_rate: 0.5
+  collapse_regularization: 1
+  model_type: gatcn
+  feature_type: euclidean
+  min_clone_cells: 20
+  threads: 4
+
+CAISC:
+  # Requires the same CNV_profile_tsv field as SCGclust.
+  enabled: false
+  command: /path/to/caisc-env/bin/Rscript workflow/scripts/run_caisc.R
+  n_clusters: 8
+  min_clone_cells: 20
+
+PhylEx:
+  # Requires PhylEx_bulk_tsv and PhylEx_hyperparameters_tsv in the sample
+  # summary. No diploid copy-number assumption is made automatically.
+  enabled: false
+  executable: /path/to/PhylEx/run
+  command: python workflow/scripts/run_phylex.py
+  assign_command: /path/to/phylexr-env/bin/Rscript workflow/scripts/assign_phylex_cells.R
+  seed: 1
+  mcmc_iterations: 2000
+  mh_iterations: 2000
+  thinning: 20
+  burn_in: 500
+  min_clone_cells: 20
+  threads: 1
 
 LineageTracing:
   # SCITE-RNA reconstructs a cell lineage and mutation tree. It complements

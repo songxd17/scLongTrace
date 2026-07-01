@@ -31,7 +31,7 @@ informative-variant ranking
 ALT / DP / VAF / binary genotype matrices
                 |
                 v
-clone calling: exact signature, BnpC, or SBMClone
+clone calling: exact, BnpC, SBMClone, SCGclust, CAISC, or PhylEx
                 |
                 +--> optional SCITE-RNA cell/mutation lineage
                 |
@@ -64,6 +64,9 @@ Optional inputs:
 - isoform expression with `sample_id`, `cell_id`, `transcript_id`, `gene_id`,
   `expr_value`, and `is_novel`
 - gene annotation GTF for variant-to-gene annotation
+- cell-level CNV profiles for the optional SCGclust and CAISC branches
+- prepared bulk somatic allele counts, allele-specific copy number, and
+  beta-binomial hyperparameters for the optional PhylEx branch
 
 Column-level output contracts are documented in [`schemas/`](schemas/).
 Protected data and real sample manifests are not included.
@@ -88,9 +91,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-BnpC and SBMClone are optional external clone callers and must be installed
-separately. SCITE-RNA is an optional external lineage inference dependency.
-Put their launchers on `PATH` or set their locations in the local config.
+BnpC, SBMClone, SCGclust, CAISC, and PhylEx are optional external clone callers
+and must be installed separately. SCITE-RNA is an optional external lineage
+inference dependency. Put their launchers on `PATH` or set their locations in
+the local config. Advanced method inputs and behavior are documented in
+[`docs/advanced_clone_methods.md`](docs/advanced_clone_methods.md).
 
 ## Configuration
 

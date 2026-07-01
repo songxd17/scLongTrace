@@ -5,6 +5,9 @@ include: "rules/high_confidence_calling.smk"
 include: "rules/clone_calling.smk"
 include: "rules/bnpc_clone_calling.smk"
 include: "rules/sbmclone_calling.smk"
+include: "rules/scgclust_calling.smk"
+include: "rules/caisc_calling.smk"
+include: "rules/phylex_calling.smk"
 include: "rules/sciterna_lineage.smk"
 include: "rules/cell_annotation.smk"
 include: "rules/isoform_mapping.smk"
@@ -19,6 +22,12 @@ rule all:
         bnpc_variant_defined_clones,
         sbmclone_cell_clone_assignments,
         sbmclone_variant_defined_clones,
+        scgclust_cell_clone_assignments,
+        scgclust_variant_defined_clones,
+        caisc_cell_clone_assignments,
+        caisc_variant_defined_clones,
+        phylex_cell_clone_assignments,
+        phylex_variant_defined_clones,
         sciterna_lineage_edges,
         sciterna_lineage_trees,
         sciterna_mutation_placements,
