@@ -7,10 +7,15 @@ User:
 
 Project:
   sample_summary: data/sample_summary.tsv
-  summary_counts: ""
+  summary_counts: data/sample_summary_counts.tsv
   cell_type_annotation: data/cell_type_annotation.tsv
   isoform_expression: data/novel_isoform_expression.tsv.gz
   isoform_expression_by_sample_dir: ""
+
+Input:
+  # Used by the single-sample matrix workflow. Cohort execution resolves
+  # cellSNP matrices from the sample summary instead.
+  per_cell_counts_tsv: data/per_cell_counts.tsv
 
 Reference:
   genome_fasta: /path/to/reference/genome.fa
@@ -53,7 +58,7 @@ CloneCalling:
   min_clone_cells: 20
 
 CloneMethod:
-  # exact, bnpc, or sbmclone
+  # exact, bnpc, sbmclone, scgclust, caisc, or phylex
   method: sbmclone
 
 BnpC:
@@ -93,6 +98,69 @@ SBMClone:
   maxblocks: 1000
   hierarchical: false
   seed: 0
+
+SCGclust:
+  # Requires CNV_profile_tsv in the sample summary. The first column must be
+  # cell_id and the remaining columns numeric CNV features.
+  enabled: false
+  repository: /path/to/cellClustering_GNN
+  command: /path/to/scgclust-env/bin/python workflow/scripts/run_scgclust.py
+  n_clusters: 8
+  n_epochs: 1000
+  architecture: 99,99,16
+  learning_rates: "0.001"
+  dropout_rate: 0.5
+  collapse_regularization: 1
+  model_type: gatcn
+  feature_type: euclidean
+  min_clone_cells: 20
+  threads: 4
+
+CAISC:
+  # Requires the same CNV_profile_tsv field as SCGclust.
+  enabled: false
+  command: /path/to/caisc-env/bin/Rscript workflow/scripts/run_caisc.R
+  n_clusters: 8
+  min_clone_cells: 20
+
+PhylEx:
+  # Requires PhylEx_bulk_tsv and PhylEx_hyperparameters_tsv in the sample
+  # summary. No diploid copy-number assumption is made automatically.
+  enabled: false
+  executable: /path/to/PhylEx/run
+  command: python workflow/scripts/run_phylex.py
+  assign_command: /path/to/phylexr-env/bin/Rscript workflow/scripts/assign_phylex_cells.R
+  seed: 1
+  mcmc_iterations: 2000
+  mh_iterations: 2000
+  thinning: 20
+  burn_in: 500
+  min_clone_cells: 20
+  threads: 1
+
+LineageTracing:
+  # SCITE-RNA reconstructs a cell lineage and mutation tree. It complements
+  # clone calling and does not replace BnpC/SBMClone clone assignments.
+  enabled: false
+  method: sciterna
+
+SCITERNA:
+  # Clone https://github.com/cbg-ethz/SCITE-RNA separately. scLongTrace invokes
+  # its Python API without vendoring the GPL-3.0 source.
+  repository: /path/to/SCITE-RNA
+  command: /path/to/sciterna-env/bin/python workflow/scripts/run_sciterna.py
+  max_cells: 500
+  min_observed_variants_per_cell: 3
+  n_keep: 300
+  filter_method: threshold
+  posterior_cutoff: 0.05
+  n_rounds: 2
+  tree_space: c,m
+  flipped_mutation_direction: true
+  reshuffle_nodes: false
+  ref_to_alt: false
+  threads: 1
+  mem_mb: 16000
 
 InformativeVariants:
   max_variants: 300

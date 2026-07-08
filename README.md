@@ -31,7 +31,9 @@ informative-variant ranking
 ALT / DP / VAF / binary genotype matrices
                 |
                 v
-clone calling: exact signature, BnpC, or SBMClone
+clone calling: exact, BnpC, SBMClone, SCGclust, CAISC, or PhylEx
+                |
+                +--> optional SCITE-RNA cell/mutation lineage
                 |
                 +--------------------+
                 v                    v
@@ -62,6 +64,9 @@ Optional inputs:
 - isoform expression with `sample_id`, `cell_id`, `transcript_id`, `gene_id`,
   `expr_value`, and `is_novel`
 - gene annotation GTF for variant-to-gene annotation
+- cell-level CNV profiles for the optional SCGclust and CAISC branches
+- prepared bulk somatic allele counts, allele-specific copy number, and
+  beta-binomial hyperparameters for the optional PhylEx branch
 
 Column-level output contracts are documented in [`schemas/`](schemas/).
 Protected data and real sample manifests are not included.
@@ -86,8 +91,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-BnpC and SBMClone are optional external clone callers and must be installed
-separately. Put their launcher on `PATH` or set the command in the local config.
+BnpC, SBMClone, SCGclust, CAISC, and PhylEx are optional external clone callers
+and must be installed separately. SCITE-RNA is an optional external lineage
+inference dependency. Put their launchers on `PATH` or set their locations in
+the local config. Advanced method inputs and behavior are documented in
+[`docs/advanced_clone_methods.md`](docs/advanced_clone_methods.md).
 
 ## Configuration
 
@@ -138,6 +146,7 @@ The configured output directory contains:
 - `AltMatrix.tsv`, `DpMatrix.tsv`, `VAFMatrix.tsv`, and `BinaryMatrix.tsv`
 - informative variant rankings
 - cell-to-clone assignments and clone marker variants
+- optional SCITE-RNA cell-lineage edges, Newick tree, and mutation placements
 - clone cell-type and cancer-cell composition
 - isoform-positive cells and clone-isoform enrichment tests
 - cohort reports and result figures
@@ -198,6 +207,12 @@ comparisons are performed after clone calling using harmonized annotations.
 
 De novo transcript IDs are annotation-run specific. Cross-batch matching should
 use genomic structure such as strand-aware exon chains, not ID equality alone.
+
+**Does SCITE-RNA replace clone calling?**
+
+No. SCITE-RNA infers a cell lineage and mutation placements. scLongTrace keeps
+discrete clone inference and lineage inference as complementary branches. See
+[`docs/sciterna_integration.md`](docs/sciterna_integration.md).
 
 ## License
 

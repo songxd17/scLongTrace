@@ -17,7 +17,10 @@ rule rank_bnpc_informative_variants:
     params:
         annotation=cell_type_annotation,
         cancer_cell_types=config["CellType"].get("cancer_cell_types", "PAAD"),
-        max_variants=config.get("BnpC", {}).get("max_variants", 200),
+        max_variants=config.get("InformativeVariants", {}).get(
+            "max_variants",
+            config.get("BnpC", {}).get("max_variants", 200),
+        ),
         paad_fraction=config.get("BnpC", {}).get("paad_marker_fraction", 0.6),
         min_cells=config.get("BnpC", {}).get("min_cells_per_mut", 5),
         max_fraction=config.get("BnpC", {}).get("max_mutated_fraction", 0.25),

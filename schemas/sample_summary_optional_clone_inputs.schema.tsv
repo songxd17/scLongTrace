@@ -1,0 +1,4 @@
+column	required_by	description
+CNV_profile_tsv	SCGclust;CAISC	TSV with cell_id as the first column and numeric CNV features in remaining columns
+PhylEx_bulk_tsv	PhylEx	PhylEx bulk table with ID,b,d,major_cn,minor_cn and optional CHR,POS,REF,ALT
+PhylEx_hyperparameters_tsv	PhylEx	Per-variant beta-binomial hyperparameters accepted by PhylEx/PhylExR

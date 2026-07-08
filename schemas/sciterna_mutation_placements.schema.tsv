@@ -1,0 +1,8 @@
+column	description
+sample_id	MAS sample identifier
+selected_order	Order among SCITE-RNA selected variants
+sciterna_variant_index	Zero-based column index in ref.csv and alt.csv
+variant_id	Variant identifier in CHROM:POS:REF>ALT format
+mutation_node	SCITE-RNA node receiving the inferred mutation
+ancestral_genotype	Inferred genotype before the mutation
+derived_genotype	Inferred genotype after the mutation

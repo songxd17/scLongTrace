@@ -147,7 +147,24 @@ NA = 覆盖不足，无法判断
 - 与 germline SNP haplotype/phasing 结合
 - read-backed phasing：如果三代 reads 足够长，可把 somatic mutation 和 nearby germline SNP 连起来
 
-## 4. Clone Refinement / Subclonal Decomposition 层
+## 4. SCITE-RNA Cell Lineage 层（可选）
+
+SCITE-RNA 与 BnpC/SBMClone 并列使用，但回答的问题不同。BnpC 和 SBMClone
+输出离散 clone；SCITE-RNA 使用 informative variants 的逐细胞 REF/ALT
+read counts，联合优化 cell lineage tree 和 mutation tree。
+
+这一层输出：
+
+- `CellLineageEdges.tsv`
+- `CellLineageTree.nwk`
+- `MutationPlacements.tsv`
+- `SCITERNASummary.tsv`
+
+它可用于判断 novel-isoform-positive cells 是否位于相同谱系分支，以及相关
+marker variants 更接近 trunk mutation 还是 branch mutation。离散 clone 的
+cell-type 和 isoform enrichment 仍由原 clone-calling 分支完成。
+
+## 5. Clone Refinement / Subclonal Decomposition 层
 
 当第一轮 clone calling 已经找到一个目标 parent clone 后，可以在
 `scLongTrace` 内部继续做一轮 clone-internal refinement，用来把一个较粗的

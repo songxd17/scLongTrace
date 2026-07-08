@@ -1,0 +1,6 @@
+column	description
+sample_id	MAS sample identifier
+child_node	Zero-based SCITE-RNA child node index
+parent_node	Zero-based parent node index or ROOT
+node_type	cell leaf or internal node
+cell_id	Cell barcode for leaf nodes; empty for internal nodes
